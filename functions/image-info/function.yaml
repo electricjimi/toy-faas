@@ -1,0 +1,4 @@
+name: image-info
+runtime: python
+description: Image metadata analyzer - demonstrates Pillow + requests external deps
+entryPoint: handler.py

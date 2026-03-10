@@ -1,0 +1,4 @@
+name: markdown-render
+runtime: python
+description: Markdown to HTML converter - demonstrates Python external deps and POST body handling
+entryPoint: handler.py

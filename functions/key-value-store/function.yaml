@@ -1,0 +1,4 @@
+name: key-value-store
+runtime: node
+description: In-memory key-value store - demonstrates stateful functions and multiple HTTP methods
+entryPoint: handler.js

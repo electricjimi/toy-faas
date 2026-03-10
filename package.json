@@ -1,0 +1,13 @@
+{
+  "name": "serveless-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A self-contained serverless platform with multi-language support and web dashboard",
+  "workspaces": ["gateway", "api", "dashboard"],
+  "scripts": {
+    "dev": "npm run dev --workspace=api & npm run dev --workspace=gateway & npm run dev --workspace=dashboard",
+    "dev:api": "npm run dev --workspace=api",
+    "dev:gateway": "npm run dev --workspace=gateway",
+    "dev:dashboard": "npm run dev --workspace=dashboard"
+  }
+}

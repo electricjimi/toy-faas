@@ -1,0 +1,7 @@
+name: greeting-api
+runtime: node
+description: Configurable greeting service - demonstrates environment variables
+env:
+  SECRET_FOOTER: Powered by Serveless Platform
+  DEFAULT_NAME: amico
+  GREETING_PREFIX: Ciao

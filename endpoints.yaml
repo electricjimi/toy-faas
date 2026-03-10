@@ -1,0 +1,31 @@
+endpoints:
+  - method: GET
+    path: /test
+    function: hello-js
+  - method: GET
+    path: /test-py
+    function: hello-py
+  - method: GET
+    path: /api/weather
+    function: weather-api
+  - method: POST
+    path: /api/render
+    function: markdown-render
+  - method: GET
+    path: /api/kv
+    function: key-value-store
+  - method: POST
+    path: /api/kv
+    function: key-value-store
+  - method: DELETE
+    path: /api/kv
+    function: key-value-store
+  - method: GET
+    path: /api/image-info
+    function: image-info
+  - method: POST
+    path: /api/image-info
+    function: image-info
+  - method: GET
+    path: /api/greet
+    function: greeting-api

@@ -1,0 +1,4 @@
+name: weather-api
+runtime: node
+description: Weather lookup using axios - demonstrates external npm deps and multi-file structure
+entryPoint: handler.js

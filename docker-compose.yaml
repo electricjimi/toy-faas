@@ -1,0 +1,72 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    ports:
+      - "3002:3002"
+    volumes:
+      - ./functions:/app/functions
+      - ./templates:/app/templates:ro
+      - ./endpoints.yaml:/app/endpoints.yaml
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - API_PORT=3002
+      - FUNCTIONS_DIR=/app/functions
+      - TEMPLATES_DIR=/app/templates
+      - ENDPOINTS_FILE=/app/endpoints.yaml
+      - API_KEY=${API_KEY:-}
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://localhost:3002/health').then(r=>{process.exit(r.ok?0:1)}).catch(()=>process.exit(1))\""]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    networks:
+      - serveless-network
+
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./endpoints.yaml:/app/endpoints.yaml:ro
+    environment:
+      - GATEWAY_PORT=3000
+      - ENDPOINTS_FILE=/app/endpoints.yaml
+      - FUNCTION_URL_PATTERN=http://func-{name}:8080
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://localhost:3000/health').then(r=>{process.exit(r.ok?0:1)}).catch(()=>process.exit(1))\""]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    networks:
+      - serveless-network
+    depends_on:
+      api:
+        condition: service_healthy
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile
+    ports:
+      - "3001:3001"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3001/"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    networks:
+      - serveless-network
+    depends_on:
+      api:
+        condition: service_healthy
+
+networks:
+  serveless-network:
+    name: serveless-network
+    driver: bridge
